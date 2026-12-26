@@ -303,7 +303,7 @@ This project follows modern data engineering principles including separation of 
 - Product performance analysis
 - Revenue tracking (monthly + segment-based)
 - Customer lifetime value (CLV)
-- Sales funnel analytics
+- Monthly sales anomaly detection
 - Self-service analytics via natural language
 
 ## Future improvements
