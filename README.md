@@ -28,14 +28,19 @@ https://github.com/user-attachments/assets/55b07ce9-d5ea-4961-a251-fd52f7bf4ded
 
 
 ---
-Bug found and fixed
+## Bug found and fixed
 
-The incremental fct_sales filter compared string order_id values with >, so in my dev database 2,243 of 2,307 orders (97.2%) never reached the fact table.
+The incremental `fct_sales` filter compared string `order_id` values with `>`, so
+in my dev database **2,243 of 2,307 orders (97.2%) never reached the fact table**.
 
-Fix: filter on the load timestamp (created_at) instead. After a full refresh, the source and fact counts match (2,307 = 2,307, 0 missing).
-Prevention: dbt reconciliation tests now catch missing and orphan orders in both directions, and a regression test covers the incremental load. See Data quality.
+- **Fix:** filter on the load timestamp (`created_at`) instead. After a full
+  refresh, the source and fact counts match (2,307 = 2,307, 0 missing).
+- **Prevention:** dbt reconciliation tests now catch missing and orphan orders in
+  both directions, and a regression test covers the incremental load. See
+  [Data quality](#data-quality).
 
-These figures describe the recorded development repair; CI verification uses synthetic temporary data and does not open the development database.
+These figures describe the recorded development repair; CI verification uses
+synthetic temporary data and does not open the development database.
 
 ---
 ## Architecture
