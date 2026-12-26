@@ -28,7 +28,16 @@ https://github.com/user-attachments/assets/55b07ce9-d5ea-4961-a251-fd52f7bf4ded
 
 
 ---
+Bug found and fixed
 
+The incremental fct_sales filter compared string order_id values with >, so in my dev database 2,243 of 2,307 orders (97.2%) never reached the fact table.
+
+Fix: filter on the load timestamp (created_at) instead. After a full refresh, the source and fact counts match (2,307 = 2,307, 0 missing).
+Prevention: dbt reconciliation tests now catch missing and orphan orders in both directions, and a regression test covers the incremental load. See Data quality.
+
+These figures describe the recorded development repair; CI verification uses synthetic temporary data and does not open the development database.
+
+---
 ## Architecture
 
 
@@ -217,13 +226,6 @@ The UI uses `API_URL` when set, otherwise `http://127.0.0.1:8000`.
   uses `/tmp/ded-ci.duckdb` and refuses to overwrite an existing file. Python test
   and dbt processes block network access and do not need Gemini credentials.
 
-### Bug found and fixed
-
-the incremental fct_sales filter compared string order_ids with >, so in my dev database 2,243 of 2,307 orders (97.2%) never reached the fact table; filtering on the load timestamp fixed it; after a full refresh the source and fact counts match (2,307 = 2,307, 0 missing)
-
-These figures describe the recorded development repair; CI verification uses
-synthetic temporary data and does not open the development database.
-
 ## Agent evaluation
 
 The draft evaluation sheet contains **30 questions**, five each for product,
@@ -301,7 +303,7 @@ This project follows modern data engineering principles including separation of 
 
 ## Future improvements
 
-Planned enhancements include CI/CD integration with GitHub Actions, Docker containerization, cloud deployment, streaming ingestion simulation, anomaly detection improvements, and enhanced observability and monitoring.
+Planned enhancements include automated deployment, Docker containerization, cloud deployment, streaming ingestion simulation, anomaly detection improvements, and enhanced observability and monitoring.
 
 ## Author
 
